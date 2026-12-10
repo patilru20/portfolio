@@ -1,0 +1,52 @@
+Clinic Desk - product walkthrough
+Recorded from the working local prototype with synthetic data.
+WhatsApp messages are simulated. The fixture clock advances during the reminder scene.
+The video is intentionally silent and has visible captions.
+
+00:00:00.200
+Clinic Desk: appointments, patient records, and consent-based reminders.
+
+00:00:05.050
+Choose the staff account to open the clinic workspace.
+
+00:00:12.017
+See the day's appointments, booking channels, and clinic hours.
+
+00:00:18.983
+Find a patient and open their visit and prescription history.
+
+00:00:25.950
+Add prescribed instructions, course dates, and optional reminder times.
+
+00:00:39.917
+Check the prescription before signing. Saved records cannot be edited.
+
+00:00:47.883
+Patients see their own prescriptions in a separate, private portal.
+
+00:00:54.883
+Choose an available visit time. The same schedule serves staff and patients.
+
+00:01:04.883
+Verify a registered WhatsApp number before enabling medication reminders.
+
+00:01:11.850
+Reminders stay off until the patient explicitly chooses to receive them.
+
+00:01:18.850
+Send SLOTS to see real availability from the clinic's booking system.
+
+00:01:26.850
+A verified patient can book by sending BOOK, followed by a date and time.
+
+00:01:35.817
+A generic reminder is recorded at the scheduled time. Medicine details stay private.
+
+00:01:43.783
+Send STOP to turn reminders off and cancel pending messages.
+
+00:01:51.750
+Patients can view their prescription history on a phone, too.
+
+00:01:59.867
+Working local prototype. Live WhatsApp requires Meta setup and approval.
