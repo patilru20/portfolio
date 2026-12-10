@@ -89,6 +89,32 @@
     .email { display: block; margin-top: 1.3rem; overflow-wrap: anywhere; }
     footer { background: var(--ink); color: #d9eae7; border-top: 1px solid #567478; }
     .footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 0; font-size: .85rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.service, .solution).card-in { position: relative; animation: card-settle 480ms cubic-bezier(.2,.75,.3,1) var(--card-delay, 0ms) backwards; }
+      .project.card-in .project-body { position: relative; }
+      :is(.service, .solution).card-in::before, .project.card-in .project-body::before {
+        content: ""; position: absolute; inset-inline: 0; top: -2px; height: 3px;
+        background: var(--sun); pointer-events: none; animation: card-sweep 720ms ease-in-out var(--card-delay, 0ms) both;
+      }
+      .project.card-in .project-body::before { top: 0; }
+      .card-in img.card-image-pending {
+        background: var(--sea) linear-gradient(105deg, var(--sea) 30%, var(--paper) 50%, var(--sea) 70%) 100% 0 / 240% 100% no-repeat;
+        animation: card-loading 1.3s ease-in-out 3;
+      }
+      .project { transition: box-shadow 180ms ease-out; }
+      .project:is(:hover, :focus-within) { box-shadow: 0 6px 18px -8px #14383d55; }
+    }
+    @media (min-width: 721px) {
+      .card-in:nth-child(2) { --card-delay: 80ms; }
+      .card-in:nth-child(3) { --card-delay: 160ms; }
+    }
+    @keyframes card-settle { from { transform: translateY(10px); } to { transform: none; } }
+    @keyframes card-sweep {
+      0% { clip-path: inset(0 100% 0 0); }
+      50% { clip-path: inset(0 18% 0 12%); }
+      100% { clip-path: inset(0 0 0 100%); }
+    }
+    @keyframes card-loading { to { background-position: 0% 0; } }
     @media (max-width: 720px) {
       .wrap { width: calc(100% - 2rem); }
       .nav { padding: 1rem 0; flex-wrap: wrap; }
@@ -278,5 +304,25 @@
     </section>
   </main>
   <footer><div class="wrap footer"><span>Rucha Patil · Freelance developer</span><a href="#top">Back to top</a></div></footer>
+  <script>
+    if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const card = entry.target;
+          card.classList.add('card-in');
+          const image = card.querySelector('img');
+          if (image && !image.complete) {
+            image.classList.add('card-image-pending');
+            const stop = () => image.classList.remove('card-image-pending');
+            image.addEventListener('load', stop, { once: true });
+            image.addEventListener('error', stop, { once: true });
+          }
+          observer.unobserve(card);
+        }
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.service, .solution, .project').forEach(card => observer.observe(card));
+    }
+  </script>
 </body>
 </html>
